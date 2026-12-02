@@ -1,0 +1,22 @@
+name: "04 - Understanding Runners (Win + Ubuntu)"
+on: push
+jobs:
+  ubuntu-runner-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Print Ubuntu Runner details"
+        run: |
+          echo "Workflow isexecuting on a gitHub-Hosted Ubuntu runner."
+          echo "Runner name is ${{ runner.name }}"
+          echo "Runner OS is ${{ runner.os }}" 
+          echo "Runner Architecture is ${{ runner.arch }}"
+  windows-runner-job:
+    runs-on: windows-latest
+    steps:
+      - name: "Print Windows Runner details"
+        shell: bash
+        run: |
+          echo "Workflow isexecuting on a gitHub-Hosted Windows runner."
+          echo "Runner name is ${{ runner.name }}"
+          echo "Runner OS is ${{ runner.os }}" 
+          echo "Runner Architecture is ${{ runner.arch }}"
