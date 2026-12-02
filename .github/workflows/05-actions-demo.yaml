@@ -10,9 +10,6 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v6
 
-      - name: Switch to Current Directory
-        run: cd ./03-Actions/project-files
-
       - name: Build Container Image
         run: docker build -t flask-app:v1.0.0 .
 
