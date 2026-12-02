@@ -14,10 +14,9 @@ jobs:
         run: |
           echo "Current working directory: $GITHUB_WORKSPACE"
           echo "Absolute path via expression: ${{ github.workspace }}"
-          cd "03-Actions/project-files/"
 
       - name: Build Container Image
-        run: docker build -t flask-app:v1.0.0 .
+        run: docker build -f 03-Actions/project-files/Dockerfile -t flask-app:v1.0.0 .
 
       - name: Run Container
         run: docker run -d -p 5000:5000 --name flask-app-container flask-app:v1.0.0
