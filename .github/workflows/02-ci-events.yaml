@@ -1,0 +1,15 @@
+name: "02 - Understanding Events"
+on:
+  workflow_dispatch:
+  push:
+  pull_request:
+  schedule:
+    - cron: "*/6 * * * *"
+jobs:
+  event-info-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Print Trigger event"
+        run: echo "My Trigger Event is ${{ github.event_name }} event"
+        #entire thing is expression; github is context and
+        #event_name is property of that context
