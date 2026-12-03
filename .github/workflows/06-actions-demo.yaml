@@ -13,6 +13,9 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
+      - name: Checkout Repository
+        uses: actions/checkout@v6
+
       - name: Print working directory
         run: |
           echo "Current working directory: $GITHUB_WORKSPACE"
@@ -25,15 +28,6 @@ jobs:
           context: .
           push: true
           tags: docker4nisargul/wbjenkins:v1.0.1
-
-      - name: Checkout Repository
-        uses: actions/checkout@v6
-
-      - name: Print working directory
-        run: |
-          echo "Current working directory: $GITHUB_WORKSPACE"
-          echo "Absolute path via expression: ${{ github.workspace }}"
-          cp 03-Actions/project-files/* .
 
       - name: Build Container Image
         run: docker build -t flask-app:v1.0.0 .
