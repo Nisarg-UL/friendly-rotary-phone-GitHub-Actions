@@ -1,6 +1,6 @@
 name: 05 - Actions Flask CI Workflow Demo
 on:
-  push:
+  #push:
 
 jobs:
   flask-ci-job:
