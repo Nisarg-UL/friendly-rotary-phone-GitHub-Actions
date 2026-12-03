@@ -1,5 +1,7 @@
 name: "04 - Understanding Runners (Win + Ubuntu)"
-on: push
+on:
+  workflow_dispatch:
+  #push
 jobs:
   ubuntu-runner-job:
     runs-on: ubuntu-latest
