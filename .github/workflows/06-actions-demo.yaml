@@ -1,6 +1,6 @@
 name: 06 - Actions Flask CI Workflow push Docker image Demo
 on:
-  push:
+  #push:
 
 jobs:
   flask-ci-jo-2:
@@ -11,7 +11,7 @@ jobs:
         uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }} #please generate new PAT before executing this workflow
 
       - name: Checkout Repository
         uses: actions/checkout@v6
