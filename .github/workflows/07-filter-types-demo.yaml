@@ -34,7 +34,7 @@ jobs:
         run: |
           echo "Current working directory: $GITHUB_WORKSPACE"
           echo "Absolute path via expression: ${{ github.workspace }}"
-          cp 04-Filters-Variables-Expressions-Contexts/** .
+          cp -r 04-Filters-Variables-Expressions-Contexts/** .
 
   validation-job:
     runs-on: ubuntu-latest
