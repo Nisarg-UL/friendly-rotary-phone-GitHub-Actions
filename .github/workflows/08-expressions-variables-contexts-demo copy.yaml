@@ -1,0 +1,77 @@
+name: 08 - Expressions Variables Contexts Demo
+
+on:
+  push:
+    branches:
+      - main
+      - feature/*
+
+env:
+  APPLICATION_NAME: payment-service"
+  DEPLOYMENT_ENVIRONMENT: production
+  AWS_REGION: ap-south-1
+
+jobs:
+  checkout-repo-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: ./actions/checkout@v6
+
+      - name: Print working directory
+        run: |
+          echo "Current working directory: $GITHUB_WORKSPACE"
+          echo "Absolute path via expression: ${{ github.workspace }}"
+          cp -r 04-Filters-Variables-Expressions-Contexts/** .
+
+  demo-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Print Variables Contexts and Expressions
+        run: |
+          echo "===========Default Variables==========="
+          echo "Event Name: $GITHUB_EVENT_NAME"
+          echo "Branch Name: $GITHUB_REF_NAME"
+          echo "Commit SHA: $GITHUB_SHA"
+          echo "Runner OS: $RUNNER_OS"
+
+          echo ""
+
+          echo "===========Custom Variables==========="
+          echo "Application Name: $APPLICATION_NAME"
+          echo "Deployment Environment: $DEPLOYMENT_ENVIRONMENT"
+          echo "AWS Region: $AWS_REGION"
+
+          echo ""
+
+          echo "===========Context Values==========="
+          echo "Repository: ${{ github.repository }}"
+          echo "Actor: ${{ github.actor }}"
+          echo "Workflow: ${{ github.workflow }}"
+          echo "Runner OS Context: ${{ runner.os }}"
+
+          echo ""
+
+          echo "=========== Context VS Variables=========="
+          echo "Context Ref: ${{ github.ref }}"
+          echo "Variable Ref: $GITHUB_REF"
+
+          echo ""
+
+          echo "=========== Expression Evaluation=========="
+          echo "Is Main Branch: ${{ github.ref == 'refs/heads/main' }}"
+          echo "Is Feature Branch: ${{ startsWith(github.ref_name, 'feature/') }}"
+
+      - name: Demonstrate Feature Branch Condition
+        if: ${{ startsWith(github.ref_name, 'feature/') }}
+        run: |
+          echo "This job is running on a feature branch."
+          echo "Branch Name: $GITHUB_REF_NAME"
+
+      - name: Demonstrate Main Branch Condition
+        if: ${{ github.ref == 'refs/heads/main' }}
+        run: |
+          echo "This job is running on the main branch."
+          echo "Branch Name: $GITHUB_REF_NAME"
