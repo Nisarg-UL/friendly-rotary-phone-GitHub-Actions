@@ -7,8 +7,8 @@ on:
       - "feature/*"
 
     paths:
-      - "app/**"
-      - "docker/**"
+      - "04-Filters-Variables-Expressions-Contexts/app/**"
+      - "04-Filters-Variables-Expressions-Contexts/docker/**"
       - ".github/workflows/**"
 
   pull_request:
@@ -23,7 +23,7 @@ on:
       - "main"
 
 jobs:
-  validation-job:
+  checkout-repo-job:
     runs-on: ubuntu-latest
 
     steps:
@@ -36,9 +36,13 @@ jobs:
           echo "Absolute path via expression: ${{ github.workspace }}"
           cp 04-Filters-Variables-Expressions-Contexts/** .
 
+  validation-job:
+    runs-on: ubuntu-latest
+
+    steps:
       - name: Print Workflow Context
         run: |
           echo "Workflow triggered successfully"
           echo "Event Type: $GITHUB_EVENT_NAME"
           echo "Branch: $GITHUB_REF_NAME"
-          echo "Owner: $GITHUB_REPOSITORY_OWNER"
+          echo "Owner: $GITHUB_REPOSITORY_OWNER""
