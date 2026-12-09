@@ -1,4 +1,4 @@
-name: 05 - Actions Flask CI Workflow Demo
+name: 03_1 - Actions Flask CI Workflow Demo
 on:
   #push:
 

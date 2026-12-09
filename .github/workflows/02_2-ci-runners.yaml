@@ -1,4 +1,4 @@
-name: "03 - Understanding Runners"
+name: "02_2 - Understanding Runners"
 on:
   workflow_dispatch:
   #push

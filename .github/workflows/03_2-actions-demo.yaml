@@ -1,4 +1,4 @@
-name: 06 - Actions Flask CI Workflow push Docker image Demo
+name: 03_2 - Actions Flask CI Workflow push Docker image Demo
 on:
   #push:
 

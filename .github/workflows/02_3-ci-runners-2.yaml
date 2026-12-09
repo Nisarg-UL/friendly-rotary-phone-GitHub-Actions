@@ -1,4 +1,4 @@
-name: "04 - Understanding Runners (Win + Ubuntu)"
+name: "02_3 - Understanding Runners (Win + Ubuntu)"
 on:
   workflow_dispatch:
   #push

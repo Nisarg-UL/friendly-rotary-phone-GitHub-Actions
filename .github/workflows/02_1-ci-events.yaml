@@ -1,4 +1,4 @@
-name: "02 - Understanding Events"
+name: "02_1 - Understanding Events"
 on:
   workflow_dispatch:
   #push:

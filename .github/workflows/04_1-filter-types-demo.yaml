@@ -1,4 +1,4 @@
-name: 07 - Production Workflow Trigger Demo
+name: 04_1 - Production Workflow Trigger Demo
 
 on:
   push:
