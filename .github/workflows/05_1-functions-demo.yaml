@@ -35,7 +35,7 @@ jobs:
         run: |
           echo "Current working directory: $GITHUB_WORKSPACE"
           echo "Absolute path via expression: ${{ github.workspace }}"
-          cp 05-Functions/project-files/* .
+          cp -r 05-Functions/project-files/* .
 
       - name: Generate Dynamic Image Tag
         run: |
